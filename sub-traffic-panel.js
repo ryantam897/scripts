@@ -39,7 +39,7 @@ if (!url) {
 
     const content = bar + "  " + (pct * 100).toFixed(1) + "%\n" + fmt(remain) + " / " + fmt(total);
 
-    const color = remainGB <= 0 ? "#FF3B30" : remainGB < 50 ? "#FF9500" : "#34C759";
+    const color = remainGB < 100 ? "#FF3B30" : remainGB < 200 ? "#FF9500" : "#34C759";
     $done({ title: "订阅流量", content, icon: "chart.bar.fill", "icon-color": color });
   });
 }
