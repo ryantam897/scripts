@@ -31,13 +31,14 @@ if (!url) {
 
     const remain = Math.max(total - used, 0);
     const pct = Math.min(remain / total, 1);
+    const remainGB = remain / 1073741824;
+    const block = remainGB <= 0 ? "🟥" : remainGB < 50 ? "🟧" : "🟩";
     const width = 10;
     const filled = Math.round(pct * width);
-    const bar = "▰".repeat(filled) + "▱".repeat(width - filled);
+    const bar = block.repeat(filled) + "⬜".repeat(width - filled);
 
     const content = bar + "  " + (pct * 100).toFixed(1) + "%\n" + fmt(remain) + " / " + fmt(total);
 
-    const remainGB = remain / 1073741824;
     const color = remainGB <= 0 ? "#FF3B30" : remainGB < 50 ? "#FF9500" : "#34C759";
     $done({ title: "订阅流量", content, icon: "chart.bar.fill", "icon-color": color });
   });
