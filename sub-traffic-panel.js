@@ -9,7 +9,7 @@ function fmt(bytes) {
 }
 
 function fail(msg) {
-  $done({ title: "📊 订阅流量", content: msg, icon: "xmark.circle", "icon-color": "#FF3B30" });
+  $done({ title: "订阅流量", content: msg, icon: "xmark.circle", "icon-color": "#FF3B30" });
 }
 
 if (!url) {
@@ -32,14 +32,14 @@ if (!url) {
     const remain = Math.max(total - used, 0);
     const pct = Math.min(remain / total, 1);
     const remainGB = remain / 1073741824;
-    const block = remainGB <= 0 ? "🟥" : remainGB < 50 ? "🟧" : "🟩";
+    const block = "■";
     const width = 10;
     const filled = Math.round(pct * width);
-    const bar = block.repeat(filled) + "⬜".repeat(width - filled);
+    const bar = block.repeat(filled) + "□".repeat(width - filled);
 
-    const content = "\n" + bar + "  " + (pct * 100).toFixed(1) + "%\n\n" + fmt(remain) + " / " + fmt(total);
+    const content = "\n" + bar + "  " + (pct * 100).toFixed(1) + "%\n" + fmt(remain) + " / " + fmt(total);
 
     const color = remainGB <= 0 ? "#FF3B30" : remainGB < 50 ? "#FF9500" : "#34C759";
-    $done({ title: "📊 订阅流量", content, icon: "chart.bar.fill", "icon-color": color });
+    $done({ title: "订阅流量", content, icon: "chart.bar.fill", "icon-color": color });
   });
 }
