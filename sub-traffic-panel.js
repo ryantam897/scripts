@@ -31,9 +31,9 @@ if (!url) {
 
     const remain = Math.max(total - used, 0);
     const pct = Math.min(remain / total, 1);
-    const width = 20;
+    const width = 10;
     const filled = Math.round(pct * width);
-    const bar = "█".repeat(filled) + "░".repeat(width - filled);
+    const bar = "▰".repeat(filled) + "▱".repeat(width - filled);
 
     const content = bar + "  " + (pct * 100).toFixed(1) + "%\n" + fmt(remain) + " / " + fmt(total);
 
